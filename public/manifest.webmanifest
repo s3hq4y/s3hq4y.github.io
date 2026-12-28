@@ -4,8 +4,8 @@
   "description": "Personal homepage of s3hq4y",
   "start_url": "/",
   "display": "standalone",
-  "theme_color": "#132548",
-  "background_color": "#132548",
+  "theme_color": "#3d0910",
+  "background_color": "#3d0910",
   "icons": [
     {
       "src": "/icons/icon-192.png",

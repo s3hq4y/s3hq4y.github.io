@@ -522,8 +522,8 @@ export function KurisuLive2D({
             "pointer-events-none absolute inset-0 transition-opacity duration-700",
             ready ? "opacity-100" : "opacity-0",
             wide
-              ? "bg-[radial-gradient(ellipse_48%_68%_at_72%_48%,oklch(0.36_0.08_262_/_0.55),transparent_72%)]"
-              : "bg-[radial-gradient(ellipse_75%_55%_at_50%_38%,oklch(0.36_0.08_262_/_0.5),transparent_72%)]"
+              ? "bg-[radial-gradient(ellipse_48%_68%_at_72%_48%,oklch(0.36_0.11_18_/_0.55),transparent_72%)]"
+              : "bg-[radial-gradient(ellipse_75%_55%_at_50%_38%,oklch(0.36_0.11_18_/_0.5),transparent_72%)]"
           )}
         />
       )}

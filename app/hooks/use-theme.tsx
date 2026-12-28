@@ -11,8 +11,8 @@ export type Theme = "system" | "light" | "dark";
 
 // Matches --chatcn-bg in app.css.
 export const themeColors = {
-  light: "#f4ede1",
-  dark: "#132548",
+  light: "#fce8e7",
+  dark: "#3d0910",
 };
 
 const SYSTEM_DARK = "(prefers-color-scheme: dark)";
