@@ -1,0 +1,21 @@
+{
+  "name": "s3hq4y",
+  "short_name": "s3hq4y",
+  "description": "Personal homepage of s3hq4y",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#132548",
+  "background_color": "#132548",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
