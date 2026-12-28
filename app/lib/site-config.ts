@@ -12,6 +12,13 @@ export interface GitHubRepo {
   language: { name: string; color: string | null } | null;
 }
 
+export interface BridgedSite {
+  name: string;
+  domain: string;
+  route: string;
+  protocol: "OpenAI" | "Anthropic" | "SSE";
+}
+
 export type KurisuPresetId = "pleased" | "calm" | "thinking" | "hello" | "wink";
 
 export const siteConfig = {
@@ -34,10 +41,49 @@ export const siteConfig = {
     { label: "Email", href: "mailto:slashqwerty@outlook.com" },
   ] satisfies SocialLink[],
   showcase: {
-    title: "Divergence",
-    command: "git clone https://github.com/s3hq4y/s3hq4y.github.io",
-    primaryLink: { label: "Live Lab", href: "https://s3hq4y.github.io" },
-    repoLink: { label: "GitHub", href: "https://github.com/s3hq4y" },
+    title: "Universal Web API",
+    version: "v3.0.3",
+    port: "8199",
+    command: "python start.py  # http://127.0.0.1:8199/v1",
+    repoLink: { label: "GitHub", href: "https://github.com/lumingya/universal-web-api" },
+    releasesLink: {
+      label: "Releases",
+      href: "https://github.com/lumingya/universal-web-api/releases",
+    },
+    sites: [
+      { name: "ChatGPT", domain: "chatgpt.com", route: "/v1/chat/completions", protocol: "OpenAI" },
+      { name: "DeepSeek", domain: "chat.deepseek.com", route: "/v1/chat/completions", protocol: "SSE" },
+      { name: "Gemini", domain: "gemini.google.com", route: "/v1/responses", protocol: "OpenAI" },
+      { name: "Claude", domain: "claude.ai", route: "/v1/messages", protocol: "Anthropic" },
+      { name: "Kimi", domain: "www.kimi.com", route: "/v1/chat/completions", protocol: "OpenAI" },
+      { name: "Qwen", domain: "chat.qwen.ai", route: "/v1/chat/completions", protocol: "SSE" },
+      { name: "Grok", domain: "grok.com", route: "/v1/responses", protocol: "SSE" },
+      { name: "Doubao", domain: "www.doubao.com", route: "/v1/chat/completions", protocol: "OpenAI" },
+      { name: "AI Studio", domain: "aistudio.google.com", route: "/v1/models", protocol: "OpenAI" },
+      { name: "Arena AI", domain: "arena.ai", route: "/v1/messages", protocol: "Anthropic" },
+    ] satisfies BridgedSite[],
+    streamTokens: [
+      "POST",
+      "GET",
+      "SSE",
+      "200",
+      "8199",
+      "JSON",
+      'DOM', 'data:', 'EOF', '/v1', 'chat', 'pool',
+      "sync",
+      "tool",
+      "tabs",
+      "auth",
+      "msg",
+      "resp",
+      "cors",
+      "http",
+      "api",
+      "key",
+      "hook",
+      "flow",
+      "node",
+    ],
   },
   live2d: {
     modelDir: "/live2d/Kurisu04",

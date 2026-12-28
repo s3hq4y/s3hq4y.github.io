@@ -1,10 +1,9 @@
 import { useEffect, useState } from "react";
 import { NavHeader } from "~/components/nav-header";
 import { HeroSection } from "~/components/hero-section";
-import { DubiasSection } from "~/components/dubias-section";
+import { ShowcaseSection } from "~/components/showcase-section";
 import { ProjectsSection } from "~/components/projects-section";
 import { ContactSection } from "~/components/contact-section";
-import fingerprints from "~/lib/dubias-fingerprints.json";
 import { fetchGitHubRepos } from "~/lib/github.client";
 import { type GitHubRepo, siteConfig } from "~/lib/site-config";
 
@@ -41,7 +40,7 @@ export default function Index() {
       <main>
         <div data-pushed>
           <HeroSection />
-          <DubiasSection fingerprints={fingerprints} />
+          <ShowcaseSection />
           <ProjectsSection repos={repos} />
         </div>
         <ContactSection />
