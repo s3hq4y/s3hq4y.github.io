@@ -225,6 +225,7 @@ function shatterElement(el: HTMLElement, avatarCenterX: number) {
 export function HeroSection() {
   const { t } = useLanguage();
   const avatarControls = useAnimation();
+  const [avatarSrc, setAvatarSrc] = useState<string>(() => withBase(siteConfig.avatar));
   const [isSpinning, setIsSpinning] = useState(false);
   const [clickCount, setClickCount] = useState(0);
   const [easterEggActive, setEasterEggActive] = useState(false);
@@ -435,7 +436,7 @@ export function HeroSection() {
                 transition={{ type: "spring", stiffness: 400, damping: 25 }}
               >
                 <DitherReveal
-                  src={withBase(siteConfig.avatar)}
+                  src={avatarSrc}
                   alt={siteConfig.displayName}
                   aspectRatio="1:1"
                   announcement={false}
