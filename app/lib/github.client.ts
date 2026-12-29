@@ -26,6 +26,16 @@ interface RawGitHubRepo {
   pushed_at: string;
 }
 
+function mergeFeatured(repos: GitHubRepo[]): GitHubRepo[] {
+  const byName = new Map(repos.map((repo) => [repo.name.toLowerCase(), repo]));
+  const featured = siteConfig.featuredRepos.map(
+    (repo) => byName.get(repo.name.toLowerCase()) ?? repo,
+  );
+  const featuredNames = new Set(featured.map((repo) => repo.name.toLowerCase()));
+  const rest = repos.filter((repo) => !featuredNames.has(repo.name.toLowerCase()));
+  return [...featured, ...rest].slice(0, siteConfig.github.maxRepos);
+}
+
 export async function fetchGitHubRepos(): Promise<GitHubRepo[]> {
   if (typeof window === "undefined") return [...siteConfig.fallbackRepos];
 
@@ -34,7 +44,7 @@ export async function fetchGitHubRepos(): Promise<GitHubRepo[]> {
     if (cachedRaw) {
       const cached = JSON.parse(cachedRaw) as { timestamp: number; repos: GitHubRepo[] };
       if (Date.now() - cached.timestamp < siteConfig.github.cacheTtlMs && cached.repos.length > 0) {
-        return cached.repos;
+        return mergeFeatured(cached.repos);
       }
     }
   } catch {
@@ -70,15 +80,15 @@ export async function fetchGitHubRepos(): Promise<GitHubRepo[]> {
           : null,
       }));
 
-    if (repos.length === 0) return [...siteConfig.fallbackRepos];
+    if (repos.length === 0) return mergeFeatured([...siteConfig.fallbackRepos]);
 
     try {
       sessionStorage.setItem(CACHE_KEY, JSON.stringify({ timestamp: Date.now(), repos }));
     } catch {
       // Ignore storage quota errors.
     }
-    return repos;
+    return mergeFeatured(repos);
   } catch {
-    return [...siteConfig.fallbackRepos];
+    return mergeFeatured([...siteConfig.fallbackRepos]);
   }
 }

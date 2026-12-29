@@ -22,7 +22,10 @@ export function meta() {
 }
 
 export default function Index() {
-  const [repos, setRepos] = useState<GitHubRepo[]>(() => [...siteConfig.fallbackRepos]);
+  const [repos, setRepos] = useState<GitHubRepo[]>(() => [
+    ...siteConfig.featuredRepos,
+    ...siteConfig.fallbackRepos,
+  ]);
 
   useEffect(() => {
     let alive = true;

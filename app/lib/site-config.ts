@@ -21,13 +21,34 @@ export interface BridgedSite {
 
 export type KurisuPresetId = "pleased" | "calm" | "thinking" | "hello" | "wink";
 
+const FEATURED_REPOS: GitHubRepo[] = [
+  {
+    name: "portal",
+    description:
+      "Turn a local folder into a public MCP endpoint — shell commands and file transfer over a tunnel.",
+    url: "https://github.com/s3hq4y/portal",
+    stars: 0,
+    archived: false,
+    language: { name: "TypeScript", color: "#3178c6" },
+  },
+  {
+    name: "Premiano",
+    description:
+      "Falling-note piano rhythm game built with Bun, Vue 3 and TypeScript — 4K-S / 4K-M / 7K / 12K.",
+    url: "https://github.com/s3hq4y/Premiano",
+    stars: 0,
+    archived: false,
+    language: { name: "Vue", color: "#41b883" },
+  },
+];
+
 export const siteConfig = {
   handle: "s3hq4y",
   displayName: "s3hq4y",
   reading: "@s3hq4y",
   pronouns: "Lab Member",
   siteUrl: "https://s3hq4y.github.io",
-  email: "slashqwerty@outlook.com",
+  email: "s9y@outlook.sg",
   avatar: "/images/avatar.jpg",
   coverImage: "/images/cover.jpg",
   github: {
@@ -36,9 +57,10 @@ export const siteConfig = {
     maxRepos: 6,
     cacheTtlMs: 10 * 60 * 1000,
   },
+  featuredRepos: FEATURED_REPOS,
   links: [
     { label: "GitHub", href: "https://github.com/s3hq4y" },
-    { label: "Email", href: "mailto:slashqwerty@outlook.com" },
+    { label: "Email", href: "mailto:s9y@outlook.sg" },
   ] satisfies SocialLink[],
   showcase: {
     title: "Universal Web API",
